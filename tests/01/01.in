@@ -1,0 +1,15 @@
+open_account AtlasFoods_Ltd 7002501 4
+transfer_money 7001020 7002501 250000
+transfer_money 7002501 7001002 260000
+transfer_money 7001018 7001013 80000
+grant_loan 310 7001007 4
+pay_installment 310 7001007 -20
+grant_loan 311 7001008 3
+pay_installment 311 7001008 15
+grant_loan 312 7001014 2
+pay_installment 312 7001014 0
+pay_installment 312 7001014 0
+grant_loan 300 7001017 3
+grant_loan 301 7001019 2
+report top_debtors 3
+report top_trusted_clients 3

@@ -1,0 +1,48 @@
+An account with account number 7002501 was created and assigned to AtlasFoods_Ltd.
+250000 transferred successfully from RayanEnergy_Inc to AtlasFoods_Ltd.
+Insufficient balance.
+80000 transferred successfully from ParsMining_Group to SaffronTech_Co.
+A 112500 loan granted to Mani successfully.
+Mani successfully paid 28125 for one installment.
+A 202500 loan granted to Mani successfully.
+Mani successfully paid 67500 for one installment.
+A 205000 loan granted to SaffronTech_Co successfully.
+SaffronTech_Co successfully paid 102500 for one installment.
+SaffronTech_Co successfully paid 102500 for one installment.
+A 92500 loan granted to ParsMining_Group successfully.
+A 75000 loan granted to RayanEnergy_Inc successfully.
+Top 3 debtors report:
+1.
+Mani
+Total Remaining Debt: 219375
+Number of Active Loans: 2
+Largest Loan ID: 311
+Largest Loan Remaining Amount: 135000
+2.
+ParsMining_Group
+Total Remaining Debt: 92500
+Number of Active Loans: 1
+Largest Loan ID: 300
+Largest Loan Remaining Amount: 92500
+3.
+RayanEnergy_Inc
+Total Remaining Debt: 75000
+Number of Active Loans: 1
+Largest Loan ID: 301
+Largest Loan Remaining Amount: 75000
+Top 3 trusted clients report:
+1.
+Artin
+Loyalty Score: 50
+Number of Completed Loans: 0
+Total Borrowed Amount: 0
+2.
+AtlasFoods_Ltd
+Loyalty Score: 50
+Number of Completed Loans: 0
+Total Borrowed Amount: 0
+3.
+Farjad
+Loyalty Score: 50
+Number of Completed Loans: 0
+Total Borrowed Amount: 0
