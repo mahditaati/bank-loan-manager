@@ -5,8 +5,10 @@
 
 using namespace std;
 
-const string FILENAME_CLIENTS = "clients.csv";
-const string FILENAME_ACCOUNTS = "accounts.csv";
+const int REQUIRED_ARGS = 3;
+const int CLIENTS_FILE_ARG = 1;
+const int ACCOUNTS_FILE_ARG = 2;
+const string MSG_USAGE = "Usage: ./UTBank <clients file> <accounts file>";
 const char DELIMITER_FIELD = ',';
 const char DELIMITER_LIST = ';';
 
@@ -21,6 +23,7 @@ const string CMD_REPORT = "report";
 const string CMD_TOP_DEBTORS = "top_debtors";
 const string CMD_TOP_TRUSTED_CLIENTS = "top_trusted_clients";
 
+const string MSG_ERR_OPEN_CLIENTS = "Cannot open clients file!\n";
 const string MSG_ERR_OPEN_ACCOUNTS = "Cannot open accounts file!\n";
 const string MSG_ACCOUNT_CREATED_PART1 = "An account with account number ";
 const string MSG_ACCOUNT_CREATED_PART2 = " was created and assigned to ";

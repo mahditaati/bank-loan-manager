@@ -30,12 +30,17 @@ void command_handler(Bank &bank)
     }
 }
 
-int main()
+int main(int argc, char *argv[])
 {
-    Bank bank;
+    if (argc < REQUIRED_ARGS)
+    {
+        cerr << MSG_USAGE << endl;
+        return 1;
+    }
 
-    bank.loadCustomers(FILENAME_CLIENTS);
-    bank.loadAccounts(FILENAME_ACCOUNTS);
+    Bank bank;
+    bank.loadCustomers(argv[CLIENTS_FILE_ARG]);
+    bank.loadAccounts(argv[ACCOUNTS_FILE_ARG]);
     command_handler(bank);
     return 0;
 }

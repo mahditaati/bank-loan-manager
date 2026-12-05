@@ -11,6 +11,12 @@ using namespace std;
 void Bank::loadCustomers(string filename)
 {
     ifstream file(filename);
+    if (!file.is_open())
+    {
+        cerr << MSG_ERR_OPEN_CLIENTS;
+        return;
+    }
+
     string line;
     getline(file, line);
 
@@ -41,7 +47,7 @@ void Bank::loadAccounts(string filename)
     ifstream file(filename);
     if (!file.is_open())
     {
-        cout << MSG_ERR_OPEN_ACCOUNTS;
+        cerr << MSG_ERR_OPEN_ACCOUNTS;
         return;
     }
 
