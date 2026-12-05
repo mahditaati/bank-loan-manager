@@ -1,17 +1,35 @@
 CXX = g++
-CXXFLAGS = -std=c++20 -Wall
+CXXFLAGS = -std=c++20 -Wall -Wextra -O2
 
+SRC_DIR = src
+BUILD_DIR = build
 TARGET = UTBank
-OBJS = main.o Bank.o
+
+SRCS = $(wildcard $(SRC_DIR)/*.cpp)
+OBJS = $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(SRCS))
+DEPS = $(OBJS:.o=.d)
+
+all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(TARGET)
 
-main.o: main.cpp Bank.h Constants.h DataClasses.h
-	$(CXX) $(CXXFLAGS) -c main.cpp
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
-Bank.o: Bank.cpp Bank.h Constants.h DataClasses.h
-	$(CXX) $(CXXFLAGS) -c Bank.cpp
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+test: $(TARGET)
+	@for dir in tests/*; do \
+		name=$$(basename $$dir); \
+		./$(TARGET) csv/clients.csv csv/accounts.csv < $$dir/$$name.in | diff -q - $$dir/$$name.out > /dev/null \
+			&& echo "$$name passed" || { echo "$$name failed"; exit 1; }; \
+	done
 
 clean:
-	rm -f $(TARGET) $(OBJS)
+	rm -rf $(BUILD_DIR) $(TARGET)
+
+-include $(DEPS)
+
+.PHONY: all test clean

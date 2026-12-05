@@ -36,3 +36,7 @@
 
 # vscode
 .vscode
+
+build/
+UTBank
+.DS_Store
