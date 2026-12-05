@@ -32,11 +32,13 @@ private:
     Customer *find_customer_by_account(int account_number);
     Loan *find_loan(int loan_id);
     bool owns_account(const Customer &customer, int account_number) const;
-    int installment_amount(const Loan &loan) const;
+    long long installment_amount(const Loan &loan) const;
+    int loyalty_of(const string &name) const;
+    bool has_loan(const Customer &customer) const;
 
     void open_account(string client_name, int new_account_number, int interest_rate);
-    bool transfer_money(int origin_account_number, int dest_account_number, int amount);
-    int grant_loan(int loan_id, int account_number, int num_of_payments);
+    bool transfer_money(int origin_account_number, int dest_account_number, long long amount);
+    long long grant_loan(int loan_id, int account_number, int num_of_payments);
     bool pay_installment(int loan_id, int account_number, int delay);
     void pay_interest();
     vector<DebtorInfo> report_top_debtors_logic(int count);

@@ -12,9 +12,9 @@ class Account
 public:
     int account_number;
     int interest_rate;
-    int balance;
+    long long balance;
 
-    Account(int num, int rate, int bal)
+    Account(int num, int rate, long long bal)
         : account_number(num), interest_rate(rate), balance(bal) {}
 };
 
@@ -34,12 +34,12 @@ class Loan
 public:
     int loan_id;
     int account_number;
-    int amount;
+    long long amount;
     int num_of_payments;
     int paid_count;
-    int paid_so_far;
+    long long paid_so_far;
 
-    Loan(int id, int acc, int amt, int num)
+    Loan(int id, int acc, long long amt, int num)
         : loan_id(id), account_number(acc), amount(amt),
           num_of_payments(num), paid_count(INITIAL_PAID_COUNT), paid_so_far(INITIAL_PAID_SO_FAR) {}
 };
@@ -48,12 +48,12 @@ class DebtorInfo
 {
 public:
     string name;
-    int total_remaining;
+    long long total_remaining;
     int active_loans;
     int largest_loan_id;
-    int largest_remaining_amount;
+    long long largest_remaining_amount;
 
-    DebtorInfo(string n, int t, int a, int lid, int lrem)
+    DebtorInfo(string n, long long t, int a, int lid, long long lrem)
         : name(n), total_remaining(t), active_loans(a),
           largest_loan_id(lid), largest_remaining_amount(lrem) {}
 };
@@ -64,9 +64,9 @@ public:
     string name;
     int loyalty;
     int completed_loans;
-    int total_borrowed;
+    long long total_borrowed;
 
-    TrustedClientInfo(string n, int l, int c, int t)
+    TrustedClientInfo(string n, int l, int c, long long t)
         : name(n), loyalty(l), completed_loans(c), total_borrowed(t) {}
 };
 

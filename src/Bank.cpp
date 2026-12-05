@@ -3,7 +3,6 @@
 #include <fstream>
 #include <sstream>
 #include <algorithm>
-#include <cmath>
 #include "Constants.h"
 
 using namespace std;
@@ -66,7 +65,7 @@ void Bank::loadAccounts(string filename)
         getline(ss, r, DELIMITER_FIELD);
         getline(ss, b, DELIMITER_FIELD);
 
-        accounts.push_back(Account(stoi(a), stoi(r), stoi(b)));
+        accounts.push_back(Account(stoi(a), stoi(r), stoll(b)));
     }
 }
 
@@ -107,7 +106,7 @@ Loan *Bank::find_loan(int loan_id)
     return nullptr;
 }
 
-int Bank::installment_amount(const Loan &loan) const
+long long Bank::installment_amount(const Loan &loan) const
 {
     if (loan.paid_count < loan.num_of_payments - 1)
         return loan.amount / loan.num_of_payments;
@@ -132,7 +131,7 @@ void Bank::open_account_io()
     cout << MSG_ACCOUNT_CREATED_PART1 << new_account_number << MSG_ACCOUNT_CREATED_PART2 << client_name << "." << endl;
 }
 
-bool Bank::transfer_money(int origin_account_number, int dest_account_number, int amount)
+bool Bank::transfer_money(int origin_account_number, int dest_account_number, long long amount)
 {
     Account *origin = find_account(origin_account_number);
     Account *dest = find_account(dest_account_number);
@@ -147,7 +146,8 @@ bool Bank::transfer_money(int origin_account_number, int dest_account_number, in
 
 void Bank::transfer_money_io()
 {
-    int origin_account_number, dest_account_number, amount;
+    int origin_account_number, dest_account_number;
+    long long amount;
     cin >> origin_account_number >> dest_account_number >> amount;
 
     Customer *origin_client = find_customer_by_account(origin_account_number);
@@ -158,33 +158,39 @@ void Bank::transfer_money_io()
         cout << MSG_ERR_INSUFFICIENT_BALANCE << endl;
 }
 
-int Bank::grant_loan(int loan_id, int account_number, int num_of_payments)
+int Bank::loyalty_of(const string &name) const
+{
+    auto it = loyalty_points.find(name);
+    return it == loyalty_points.end() ? INITIAL_LOYALTY_POINTS : it->second;
+}
+
+bool Bank::has_loan(const Customer &customer) const
+{
+    for (auto &l : loans)
+        if (owns_account(customer, l.account_number))
+            return true;
+    return false;
+}
+
+long long Bank::grant_loan(int loan_id, int account_number, int num_of_payments)
 {
     Account *acc = find_account(account_number);
     Customer *cust = find_customer_by_account(account_number);
     if (!acc || !cust)
         return NOT_FOUND_SIGNAL;
 
-    int loan_amount;
-    if (loyalty_points.find(cust->name) == loyalty_points.end())
-    {
+    long long loan_amount;
+    if (!has_loan(*cust))
         loan_amount = acc->balance / LOAN_DEFAULT_DIVISOR;
-        loyalty_points[cust->name] = INITIAL_LOYALTY_POINTS;
-    }
     else
     {
-        int last_loan_amount = NOT_FOUND_SIGNAL;
+        long long last_loan_amount = 0;
         for (auto &l : loans)
             if (owns_account(*cust, l.account_number))
                 last_loan_amount = l.amount;
 
-        if (last_loan_amount < 0)
-            loan_amount = acc->balance / LOAN_DEFAULT_DIVISOR;
-        else
-        {
-            int p = loyalty_points[cust->name];
-            loan_amount = floor(last_loan_amount * (1 + p / LOYALTY_PERCENTAGE_DIVISOR));
-        }
+        int p = loyalty_of(cust->name);
+        loan_amount = last_loan_amount * (PERCENT + p) / PERCENT;
     }
 
     loans.push_back(Loan(loan_id, account_number, loan_amount, num_of_payments));
@@ -197,7 +203,7 @@ void Bank::grant_loan_io()
     int loan_id, account_number, num_of_payments;
     cin >> loan_id >> account_number >> num_of_payments;
 
-    int loan_amount = grant_loan(loan_id, account_number, num_of_payments);
+    long long loan_amount = grant_loan(loan_id, account_number, num_of_payments);
     if (loan_amount != NOT_FOUND_SIGNAL)
     {
         cout << MSG_LOAN_GRANTED_PART1 << loan_amount
@@ -216,7 +222,7 @@ bool Bank::pay_installment(int loan_id, int account_number, int delay)
     if (!acc || !cust)
         return false;
 
-    int installment = installment_amount(*loan);
+    long long installment = installment_amount(*loan);
     if (acc->balance < installment)
         return false;
 
@@ -224,16 +230,15 @@ bool Bank::pay_installment(int loan_id, int account_number, int delay)
     loan->paid_so_far += installment;
     loan->paid_count++;
 
-    int Pold = loyalty_points[cust->name];
+    long long p_old = loyalty_of(cust->name);
+    long long a = (cust->type == CLIENT_TYPE_INDIVIDUAL) ? WEIGHT_INDIVIDUAL : WEIGHT_CORPORATE;
 
-    double a = (cust->type == CLIENT_TYPE_INDIVIDUAL) ? WEIGHT_INDIVIDUAL : WEIGHT_OTHER;
-    double term = ((-delay) / DELAY_DIVISOR) * DELAY_MULTIPLIER + DELAY_OFFSET;
+    long long numerator = a * p_old * DELAY_DIVISOR +
+                          (WEIGHT_SCALE - a) * (-delay * DELAY_MULTIPLIER + DELAY_OFFSET * DELAY_DIVISOR);
+    long long denominator = WEIGHT_SCALE * DELAY_DIVISOR;
+    long long p_new = numerator >= 0 ? numerator / denominator : 0;
 
-    int Pnew = floor(a * Pold + (1 - a) * term);
-    if (Pnew < 0)
-        Pnew = 0;
-
-    loyalty_points[cust->name] = Pnew;
+    loyalty_points[cust->name] = p_new;
     return true;
 }
 
@@ -243,7 +248,7 @@ void Bank::pay_installment_io()
     cin >> loan_id >> account_number >> delay;
 
     Loan *loan = find_loan(loan_id);
-    int installment = loan ? installment_amount(*loan) : 0;
+    long long installment = loan ? installment_amount(*loan) : 0;
 
     if (pay_installment(loan_id, account_number, delay))
     {
@@ -257,7 +262,7 @@ void Bank::pay_installment_io()
 void Bank::pay_interest()
 {
     for (auto &acc : accounts)
-        acc.balance += (acc.balance * acc.interest_rate) / INTEREST_PERCENTAGE_DIVISOR;
+        acc.balance += acc.balance * acc.interest_rate / PERCENT;
 }
 
 void Bank::pay_interest_io()
@@ -282,24 +287,24 @@ vector<DebtorInfo> Bank::report_top_debtors_logic(int count)
 
     for (auto &c : customers)
     {
-        int total_remaining = 0;
+        long long total_remaining = 0;
         int active_loans = 0;
         int largest_loan_id = NOT_FOUND_SIGNAL;
-        int largest_remaining_amount = 0;
+        long long largest_remaining_amount = 0;
 
         for (auto &loan : loans)
         {
             if (!owns_account(c, loan.account_number))
                 continue;
 
-            int remaining = loan.amount - loan.paid_so_far;
+            long long remaining = loan.amount - loan.paid_so_far;
             if (remaining <= 0)
                 continue;
 
             active_loans++;
             total_remaining += remaining;
             if (remaining > largest_remaining_amount ||
-                (remaining == largest_remaining_amount && loan.loan_id < largest_loan_id))
+                (remaining == largest_remaining_amount && loan.loan_id > largest_loan_id))
             {
                 largest_remaining_amount = remaining;
                 largest_loan_id = loan.loan_id;
@@ -350,12 +355,9 @@ vector<TrustedClientInfo> Bank::report_top_trusted_clients_logic(int count)
 
     for (auto &c : customers)
     {
-        int loyalty = 0;
-        if (loyalty_points.find(c.name) != loyalty_points.end())
-            loyalty = loyalty_points[c.name];
-
+        int loyalty = loyalty_of(c.name);
         int completed_loans = 0;
-        int total_borrowed = 0;
+        long long total_borrowed = 0;
 
         for (auto &loan : loans)
         {

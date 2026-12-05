@@ -53,15 +53,15 @@ const int INITIAL_BALANCE_ZERO = 0;
 const int INITIAL_PAID_COUNT = 0;
 const int INITIAL_PAID_SO_FAR = 0;
 const int LOAN_DEFAULT_DIVISOR = 2;
-const int INITIAL_LOYALTY_POINTS = 0;
+const int INITIAL_LOYALTY_POINTS = 50;
 const int NOT_FOUND_SIGNAL = -1;
-const double LOYALTY_PERCENTAGE_DIVISOR = 100.0;
-const int INTEREST_PERCENTAGE_DIVISOR = 100;
+const long long PERCENT = 100;
 
-const double WEIGHT_INDIVIDUAL = 0.1;
-const double WEIGHT_OTHER = 0.2;
-const double DELAY_DIVISOR = 60.0;
-const double DELAY_MULTIPLIER = 100.0;
-const double DELAY_OFFSET = 50.0;
+const long long WEIGHT_SCALE = 10;
+const long long WEIGHT_INDIVIDUAL = 1;
+const long long WEIGHT_CORPORATE = 2;
+const long long DELAY_DIVISOR = 60;
+const long long DELAY_MULTIPLIER = 100;
+const long long DELAY_OFFSET = 50;
 
 #endif
