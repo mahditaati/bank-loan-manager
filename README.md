@@ -83,3 +83,7 @@ csv/      sample clients and accounts
 tests/    test inputs and expected outputs (tests/01 is from the course)
 Makefile
 ```
+
+## License
+
+MIT, see `LICENSE`. It covers my code only, not `tests/01`, which is from the course.
