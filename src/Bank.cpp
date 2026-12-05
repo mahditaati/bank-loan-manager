@@ -153,9 +153,9 @@ void Bank::transfer_money_io()
     Customer *origin_client = find_customer_by_account(origin_account_number);
     Customer *dest_client = find_customer_by_account(dest_account_number);
     if (transfer_money(origin_account_number, dest_account_number, amount))
-        cout << amount << MSG_TRANSFERRED_SUCCESS << origin_client->name << MSG_TRANSFERRED_TO << dest_client->name << ".";
+        cout << amount << MSG_TRANSFERRED_SUCCESS << origin_client->name << MSG_TRANSFERRED_TO << dest_client->name << "." << endl;
     else
-        cout << MSG_ERR_INSUFFICIENT_BALANCE;
+        cout << MSG_ERR_INSUFFICIENT_BALANCE << endl;
 }
 
 int Bank::grant_loan(int loan_id, int account_number, int num_of_payments)
@@ -201,7 +201,7 @@ void Bank::grant_loan_io()
     if (loan_amount != NOT_FOUND_SIGNAL)
     {
         cout << MSG_LOAN_GRANTED_PART1 << loan_amount
-             << MSG_LOAN_GRANTED_PART2 << find_customer_by_account(account_number)->name << MSG_LOAN_GRANTED_SUCCESS;
+             << MSG_LOAN_GRANTED_PART2 << find_customer_by_account(account_number)->name << MSG_LOAN_GRANTED_SUCCESS << endl;
     }
 }
 
@@ -248,10 +248,10 @@ void Bank::pay_installment_io()
     if (pay_installment(loan_id, account_number, delay))
     {
         cout << find_customer_by_account(account_number)->name << MSG_PAID_SUCCESS_PART1
-             << installment << MSG_PAID_SUCCESS_PART2;
+             << installment << MSG_PAID_SUCCESS_PART2 << endl;
     }
     else
-        cout << MSG_ERR_PAYING_INSTALLMENT;
+        cout << MSG_ERR_PAYING_INSTALLMENT << endl;
 }
 
 void Bank::pay_interest()
@@ -335,7 +335,7 @@ void Bank::report_top_debtors_io()
     int idx = 1;
     for (auto &d : list)
     {
-        cout << idx++ << ". " << "\n";
+        cout << idx++ << ".\n";
         cout << d.name << "\n";
         cout << MSG_TOTAL_REMAINING << d.total_remaining << "\n";
         cout << MSG_ACTIVE_LOANS << d.active_loans << "\n";
