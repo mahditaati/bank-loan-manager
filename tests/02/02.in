@@ -1,0 +1,13 @@
+grant_loan 1 101 3
+grant_loan 2 100 1
+pay_installment 1 101 -30
+pay_installment 1 101 -30
+pay_installment 1 101 -30
+grant_loan 3 200 2
+grant_loan 4 200 2
+transfer_money 300 200 51
+pay_installment 3 200 30
+open_account Nima 301 10
+pay_interest
+report top_debtors 2
+report top_trusted_clients 3

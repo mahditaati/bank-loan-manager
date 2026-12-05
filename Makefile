@@ -23,7 +23,8 @@ $(BUILD_DIR):
 test: $(TARGET)
 	@for dir in tests/*; do \
 		name=$$(basename $$dir); \
-		./$(TARGET) csv/clients.csv csv/accounts.csv < $$dir/$$name.in | diff -q - $$dir/$$name.out > /dev/null \
+		data=csv; [ -f $$dir/clients.csv ] && data=$$dir; \
+		./$(TARGET) $$data/clients.csv $$data/accounts.csv < $$dir/$$name.in | diff -q - $$dir/$$name.out > /dev/null \
 			&& echo "$$name passed" || { echo "$$name failed"; exit 1; }; \
 	done
 

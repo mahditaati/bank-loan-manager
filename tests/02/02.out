@@ -1,0 +1,45 @@
+A 500 loan granted to Sara successfully.
+A 750 loan granted to Sara successfully.
+Sara successfully paid 166 for one installment.
+Sara successfully paid 166 for one installment.
+Sara successfully paid 168 for one installment.
+A 10000 loan granted to Omid_Co successfully.
+A 15000 loan granted to Omid_Co successfully.
+Insufficient balance.
+Omid_Co successfully paid 5000 for one installment.
+An account with account number 301 was created and assigned to Nima.
+Interest paid successfully, new balances:
+New balance of 100 = 1050000786
+New balance of 101 = 1020
+New balance of 200 = 41200
+New balance of 300 = 50
+New balance of 301 = 0
+Top 2 debtors report:
+1.
+Omid_Co
+Total Remaining Debt: 20000
+Number of Active Loans: 2
+Largest Loan ID: 4
+Largest Loan Remaining Amount: 15000
+2.
+Sara
+Total Remaining Debt: 750
+Number of Active Loans: 1
+Largest Loan ID: 2
+Largest Loan Remaining Amount: 750
+Top 3 trusted clients report:
+1.
+Sara
+Loyalty Score: 99
+Number of Completed Loans: 1
+Total Borrowed Amount: 1250
+2.
+Nima
+Loyalty Score: 50
+Number of Completed Loans: 0
+Total Borrowed Amount: 0
+3.
+Omid_Co
+Loyalty Score: 10
+Number of Completed Loans: 0
+Total Borrowed Amount: 25000
